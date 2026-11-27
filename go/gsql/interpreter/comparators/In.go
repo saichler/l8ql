@@ -61,8 +61,8 @@ func inStringMatcher(left, right interface{}) bool {
 		}
 		return false
 	}
-	aside := removeSingleQuote(strings.ToLower(left.(string)))
-	zsideList := strings.ToLower(right.(string))
+	aside := removeSingleQuote(strings.ToLower(stringOf(left)))
+	zsideList := strings.ToLower(stringOf(right))
 	values := getInStringList(zsideList)
 	for _, v := range values {
 		if aside == v {
@@ -88,7 +88,7 @@ func inIntMatcher(left, right interface{}) bool {
 		return false
 	}
 
-	zsideList := strings.ToLower(right.(string))
+	zsideList := strings.ToLower(stringOf(right))
 
 	values := getInStringList(zsideList)
 	for _, v := range values {
@@ -119,7 +119,7 @@ func inUintMatcher(left, right interface{}) bool {
 		return false
 	}
 
-	zsideList := strings.ToLower(right.(string))
+	zsideList := strings.ToLower(stringOf(right))
 
 	values := getInStringList(zsideList)
 	for _, v := range values {

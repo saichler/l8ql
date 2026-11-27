@@ -84,6 +84,17 @@ func removeSingleQuote(value string) string {
 	return value
 }
 
+// stringOf returns an operand as a string, with nil as "". A property whose
+// path crosses a nil parent (e.g. equipmentinfo.vendor when equipmentinfo is
+// nil) yields a nil value; it compares as the field's zero value, the same as
+// a present parent with an empty field, instead of panicking on the cast.
+func stringOf(v interface{}) string {
+	if v == nil {
+		return ""
+	}
+	return v.(string)
+}
+
 // eqStringMatcher compares two string values for equality.
 // Supports wildcard patterns (*), nil comparisons, and slice matching.
 func eqStringMatcher(left, right interface{}) bool {
@@ -96,8 +107,8 @@ func eqStringMatcher(left, right interface{}) bool {
 		}
 		return false
 	}
-	aside := removeSingleQuote(left.(string))
-	zside := removeSingleQuote(right.(string))
+	aside := removeSingleQuote(stringOf(left))
+	zside := removeSingleQuote(stringOf(right))
 	if aside == "nil" && zside == "" {
 		return true
 	}
@@ -121,10 +132,10 @@ func eqStringMatcher(left, right interface{}) bool {
 
 // eqPtrMatcher compares pointer values, handling nil comparisons.
 func eqPtrMatcher(left, right interface{}) bool {
-	if left == nil && right.(string) == "nil" {
+	if left == nil && stringOf(right) == "nil" {
 		return true
 	}
-	if right == nil && left.(string) == "nil" {
+	if right == nil && stringOf(left) == "nil" {
 		return true
 	}
 	return false

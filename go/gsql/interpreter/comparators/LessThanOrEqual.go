@@ -59,8 +59,8 @@ func lteqStringMatcher(left, right interface{}) bool {
 		}
 		return false
 	}
-	aside := removeSingleQuote(strings.ToLower(left.(string)))
-	zside := removeSingleQuote(strings.ToLower(right.(string)))
+	aside := removeSingleQuote(strings.ToLower(stringOf(left)))
+	zside := removeSingleQuote(strings.ToLower(stringOf(right)))
 	return aside <= zside
 }
 
